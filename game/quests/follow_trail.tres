@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://quests/quest_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "follow_trail"
+title_key = "QUEST_FOLLOW_TRAIL"
+prerequisites = PackedStringArray("tutorial")
+objectives = Array[Dictionary]([{
+"id": "reach_mossford",
+"target_id": "mossford",
+"text_key": "OBJECTIVE_REACH_MOSSFORD"
+}])

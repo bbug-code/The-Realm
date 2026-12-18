@@ -1,0 +1,35 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://dialogue/dialogue_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "pledge"
+speaker_id = "evangeline"
+lines = Array[Dictionary]([{
+"id": "heard",
+"text_key": "PLEDGE_HEARD",
+"emotion": "relief",
+"cue": "wavering_note"
+}, {
+"id": "dusk",
+"text_key": "PLEDGE_DUSK",
+"emotion": "longing",
+"cue": "low_hum"
+}, {
+"id": "last_pixie",
+"text_key": "PLEDGE_LAST_PIXIE",
+"emotion": "grief",
+"cue": "silence"
+}, {
+"id": "debt",
+"text_key": "PLEDGE_DEBT",
+"emotion": "gratitude",
+"cue": "two_rising_notes"
+}, {
+"id": "forever",
+"text_key": "PLEDGE_FOREVER",
+"emotion": "resolve",
+"cue": "clear_chime"
+}])
+completion_event = "pledge"

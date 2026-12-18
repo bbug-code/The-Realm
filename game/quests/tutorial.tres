@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://quests/quest_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "tutorial"
+title_key = "QUEST_TUTORIAL"
+objectives = Array[Dictionary]([{
+"id": "rescue",
+"target_id": "evangeline",
+"text_key": "OBJECTIVE_RESCUE"
+}, {
+"dialogue_id": "pledge",
+"id": "pledge",
+"target_id": "evangeline",
+"text_key": "OBJECTIVE_PLEDGE"
+}])

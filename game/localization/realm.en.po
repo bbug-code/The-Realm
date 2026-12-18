@@ -1,0 +1,80 @@
+# Draft English text for the tutorial and first test destination.
+msgid ""
+msgstr ""
+"Project-Id-Version: The Realm\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "CHARACTER_EVANGELINE"
+msgstr "Evangeline"
+
+msgid "QUEST_TUTORIAL"
+msgstr "The Last Pixie"
+
+msgid "OBJECTIVE_RESCUE"
+msgstr "Rescue the trapped pixie."
+
+msgid "OBJECTIVE_PLEDGE"
+msgstr "Speak with Evangeline."
+
+msgid "QUEST_FOLLOW_TRAIL"
+msgstr "Follow Trail"
+
+msgid "OBJECTIVE_REACH_MOSSFORD"
+msgstr "Follow Evangeline's trail to Mossford."
+
+msgid "PLEDGE_HEARD"
+msgstr "I kept calling until I could barely make a sound. You heard me."
+
+msgid "PLEDGE_DUSK"
+msgstr "There used to be so many of us that the woods would sing at dusk."
+
+msgid "PLEDGE_LAST_PIXIE"
+msgstr "I'm the last pixie in all the Realm."
+
+msgid "PLEDGE_DEBT"
+msgstr "You saved my life. I'm forever in your debt."
+
+msgid "PLEDGE_FOREVER"
+msgstr "Wherever you go, I'll be at your side. Forever."
+
+msgid "PLACE_FROSTFELL"
+msgstr "Frostfell"
+
+msgid "PLACE_RIMEGATE"
+msgstr "Rimegate"
+
+msgid "PLACE_BELLTARN"
+msgstr "Belltarn"
+
+msgid "PLACE_ELDERWOOD"
+msgstr "Elderwood"
+
+msgid "PLACE_HARTWELL"
+msgstr "Hartwell"
+
+msgid "PLACE_MOSSFORD"
+msgstr "Mossford"
+
+msgid "PLACE_SUNREACH"
+msgstr "Sunreach"
+
+msgid "PLACE_HIGHMERE"
+msgstr "Highmere"
+
+msgid "PLACE_AMBERFALL"
+msgstr "Amberfall"
+
+msgid "PLACE_SALTMERE"
+msgstr "Saltmere"
+
+msgid "PLACE_REEDWICK"
+msgstr "Reedwick"
+
+msgid "PLACE_GULLHAVEN"
+msgstr "Gullhaven"
+
+msgid "PLACE_CROWNWATCH_CASTLE"
+msgstr "Crownwatch Castle"

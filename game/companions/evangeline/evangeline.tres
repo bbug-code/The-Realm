@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/definitions/character_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "evangeline"
+name_key = "CHARACTER_EVANGELINE"
+ancestry = "pixie"
+role = "companion"
+appearance = {
+"body": "small_female_pixie",
+"skin": "fair_peach",
+"ears": "small_pointed",
+"eyes": "deep_black",
+"hair": "straight_brown_hip_length",
+"wings": "translucent_violet",
+"dress": "wispy_white_petals_below_knee",
+"footwear": "barefoot",
+"jewelry": "none"
+}
+tone_bank = "pixie"

@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://characters/player/player.gd" id="1"]
+
+[sub_resource type="CapsuleShape3D" id="Collision"]
+radius = 0.32
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Cloak"]
+albedo_color = Color(0.1, 0.24, 0.32, 1)
+
+[sub_resource type="CapsuleMesh" id="StandIn"]
+material = SubResource("Cloak")
+radius = 0.34
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("Collision")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("StandIn")
+
+[node name="Boom" type="SpringArm3D" parent="."]
+position = Vector3(0, 1.6, 0)
+rotation = Vector3(-0.22, 0, 0)
+spring_length = 4.0
+
+[node name="Camera3D" type="Camera3D" parent="Boom"]
+current = true
+far = 90.0

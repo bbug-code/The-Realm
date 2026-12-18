@@ -1,0 +1,33 @@
+﻿<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Realm • Exploration study</title>
+<style>
+body{background:#111b20;color:#f5dfb2;text-align:center;font:17px Georgia;margin:0}header,footer{padding:12px}button{background:#203038;color:inherit;border:1px solid #b69b65;padding:8px 12px;font:inherit;margin:3px;cursor:pointer}button:hover{background:#485048}main{position:relative;width:min(96vw,108vh);margin:auto;border:1px solid #b69b65}img{width:100%;display:block}canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}#hud{position:absolute;top:5%;left:20%;width:60%;background:#101619cc;border-bottom:2px solid #e1c283;padding:8px 0;word-spacing:1.2vw}#clock{display:inline-block;min-width:125px}small{display:block;margin:6px}
+</style>
+<header><button id="toggle">M · Close map</button> <span id="clock"></span> <button id="wait">Wait 6 hours</button></header>
+<main><img id="art" src="../source-art/maps/Paper.png" alt="The Realm"><canvas width="1536" height="1024" id="fog"></canvas><div id="hud" hidden>W ⌂ NW ◆ ▼ N ♜ NE</div></main>
+<footer><span id="hint">Click the map to simulate exploration from Mossford.</span> <button id="reset">Reset trail</button><small>Concept preview • Time pauses on the map. The compass is a layout sample.</small></footer>
+<script>
+const el=id=>document.getElementById(id),fog=el('fog'),ctx=fog.getContext('2d'),art=el('art');
+let openMap=true,hour=8,trail=[[422,616]];
+function draw(){
+ctx.clearRect(0,0,1536,1024);
+ctx.fillStyle='rgba(79,83,88,.84)';ctx.fillRect(0,0,1536,1024);
+ctx.globalCompositeOperation='destination-out';
+for(const [x,y] of trail){
+let g=ctx.createRadialGradient(x,y,115,x,y,190);g.addColorStop(0,'black');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(x-190,y-190,380,380)}
+ctx.globalCompositeOperation='source-over';
+let [x,y]=trail.at(-1);ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.strokeStyle='#962f17';ctx.lineWidth=4;ctx.stroke()
+}
+fog.onclick=e=>{let b=fog.getBoundingClientRect(),x=(e.clientX-b.left)*1536/b.width,y=(e.clientY-b.top)*1024/b.height,[a,c]=trail.at(-1),n=Math.max(1,Math.ceil(Math.hypot(x-a,y-c)/65));for(let i=1;i<=n;i++)trail.push([a+(x-a)*i/n,c+(y-c)*i/n]);draw()};
+function refresh(){
+let night=hour<6||hour>=20;
+el('clock').textContent=(night?'☾ ':'☀ ')+String(hour).padStart(2,'0')+':00';
+art.style.filter=openMap?'none':night?'brightness(.42) saturate(.65)':'none';
+}
+function toggleMap(){
+openMap=!openMap;fog.style.display=openMap?'block':'none';el('hud').hidden=openMap;art.src=openMap?'../source-art/maps/Paper.png':'../source-art/maps/Realm.png';el('toggle').textContent=openMap?'M · Close map':'M · Open map';el('hint').textContent=openMap?'Click the map to simulate exploration from Mossford.':'World artwork • Press M to return to the paper map.';refresh()
+}
+el('toggle').onclick=toggleMap;document.onkeydown=e=>{if(e.key.toLowerCase()==='m'&&!e.repeat)toggleMap()};
+el('reset').onclick=()=>{trail.length=1;draw()};
+function advance(n){hour=(hour+n)%24;refresh()}
+el('wait').onclick=()=>advance(6);setInterval(()=>{if(!openMap)advance(1)},5000);draw();refresh()
+</script>

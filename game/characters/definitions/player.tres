@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://characters/definitions/customization_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "player"
+identity_fields = PackedStringArray("name", "pronouns")
+appearance_options = {
+"body": PackedStringArray("base_a", "base_b"),
+"face": PackedStringArray("face_a", "face_b"),
+"skin": PackedStringArray("peach", "amber", "umber"),
+"hair": PackedStringArray("short", "long", "braided"),
+"hair_color": PackedStringArray("brown", "black", "silver"),
+"eyes": PackedStringArray("hazel", "green", "blue"),
+"ears": PackedStringArray("rounded", "pointed"),
+"markings": PackedStringArray("none", "freckles"),
+"clothing": PackedStringArray("tunic", "cloak")
+}
