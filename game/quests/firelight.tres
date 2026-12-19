@@ -1,0 +1,40 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://quests/quest_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "firelight"
+title_key = "QUEST_FIRELIGHT"
+prerequisites = PackedStringArray("little_magic")
+objectives = Array[Dictionary]([{
+"id": "camp",
+"text_key": "STEP_CAMP",
+"point": Vector2(1055, 276),
+"mode": "auto",
+"lines": PackedStringArray("CAMP_0")
+}, {
+"id": "kindling",
+"text_key": "STEP_KINDLING",
+"point": Vector2(1047, 282),
+"mode": "use",
+"lines": PackedStringArray()
+}, {
+"id": "bedroll",
+"text_key": "STEP_BEDROLL",
+"point": Vector2(1055, 276),
+"mode": "use",
+"lines": PackedStringArray()
+}, {
+"id": "light",
+"text_key": "STEP_LIGHT",
+"point": Vector2(1057, 276),
+"mode": "use",
+"lines": PackedStringArray("LIGHT_0")
+}, {
+"id": "talk",
+"text_key": "STEP_TALK",
+"point": Vector2(1055, 276),
+"mode": "use",
+"lines": PackedStringArray("TALK_0", "TALK_1", "TALK_2", "TALK_3", "TALK_4", "TALK_5", "TALK_6", "TALK_7", "TALK_8", "TALK_9", "TALK_10", "TALK_11", "TALK_12", "TALK_13", "TALK_14", "TALK_15", "TALK_16", "TALK_17", "TALK_18", "TALK_19", "TALK_20", "TALK_21", "TALK_22", "TALK_23", "TALK_24", "TALK_25", "TALK_26", "TALK_27", "TALK_28", "TALK_29")
+}])

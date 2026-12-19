@@ -5,4 +5,4 @@
 [resource]
 script = ExtResource("1_def")
 id = "chapter_01"
-quest_ids = PackedStringArray("tutorial", "follow_trail")
+quest_ids = PackedStringArray("lost_pixie","little_magic","firelight")

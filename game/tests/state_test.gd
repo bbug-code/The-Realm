@@ -33,6 +33,7 @@ func _test_state(path: String) -> void:
 	_expect(not state.can_guide(), "No guidance until pledge")
 	_expect(state.discover("cell_1") and not state.discover("cell_1"), "Discover once")
 	state.hour = 20
+	state.hour_elapsed = 27.5
 	state.position = Vector3(-3.5, 0, 2.25)
 	state.appearance["hair"] = "brown"
 	state.relationships["test_npc"] = 4
@@ -47,7 +48,7 @@ func _test_state(path: String) -> void:
 	var loaded := RealmState.new()
 	_expect(store.load_state(loaded) == OK, "Read save")
 	_expect(loaded.can_guide() and loaded.tracked_quest == "follow_trail", "Keep progress")
-	_expect(loaded.hour == 20 and loaded.position == state.position, "Time and position")
+	_expect(loaded.hour == 20 and loaded.hour_elapsed == 27.5 and loaded.position == state.position, "Time and position")
 	_expect(loaded.discoveries.has("cell_1"), "Exploration")
 	_expect(loaded.appearance.get("hair") == "brown", "Appearance")
 	_expect(loaded.relationships.get("test_npc") == 4, "Relationship")

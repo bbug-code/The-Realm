@@ -1,0 +1,100 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://quests/quest_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "lost_pixie"
+title_key = "QUEST_LOST_PIXIE"
+prerequisites = PackedStringArray()
+objectives = Array[Dictionary]([{
+"id": "river",
+"text_key": "STEP_RIVER",
+"point": Vector2(852, 390),
+"mode": "auto",
+"lines": PackedStringArray("RIVER_0")
+}, {
+"id": "wash",
+"text_key": "STEP_WASH",
+"point": Vector2(852, 390),
+"mode": "use",
+"lines": PackedStringArray("WASH_0")
+}, {
+"id": "bread",
+"text_key": "STEP_BREAD",
+"point": Vector2(0, 0),
+"mode": "item",
+"lines": PackedStringArray("BREAD_0", "BREAD_1")
+}, {
+"id": "tear",
+"text_key": "STEP_TEAR",
+"point": Vector2(769, 394),
+"mode": "auto",
+"lines": PackedStringArray("TEAR_0", "TEAR_1", "TEAR_2")
+}, {
+"id": "enter",
+"text_key": "STEP_ENTER",
+"point": Vector2(769, 398),
+"mode": "use",
+"lines": PackedStringArray("ENTER_0")
+}, {
+"id": "find",
+"text_key": "STEP_FIND",
+"point": Vector2(769, 416),
+"mode": "auto",
+"lines": PackedStringArray("FIND_0", "FIND_1")
+}, {
+"id": "rescue",
+"text_key": "STEP_RESCUE",
+"point": Vector2(769, 416),
+"mode": "use",
+"lines": PackedStringArray("RESCUE_0", "RESCUE_1", "RESCUE_2", "RESCUE_3")
+}, {
+"id": "escape",
+"text_key": "STEP_ESCAPE",
+"point": Vector2(769, 398),
+"mode": "auto",
+"lines": PackedStringArray()
+}, {
+"id": "water",
+"text_key": "STEP_WATER",
+"point": Vector2(856, 390),
+"mode": "auto",
+"lines": PackedStringArray("WATER_0")
+}, {
+"id": "check",
+"text_key": "STEP_CHECK",
+"point": Vector2(875, 390),
+"mode": "use",
+"lines": PackedStringArray("CHECK_0", "CHECK_1", "CHECK_2")
+}, {
+"id": "town",
+"text_key": "STEP_TOWN",
+"point": Vector2(904, 454),
+"mode": "auto",
+"lines": PackedStringArray("TOWN_0")
+}, {
+"id": "meal",
+"text_key": "STEP_MEAL",
+"point": Vector2(906, 462),
+"mode": "use",
+"lines": PackedStringArray("MEAL_0", "MEAL_1")
+}, {
+"id": "inn",
+"text_key": "STEP_INN",
+"point": Vector2(913, 473),
+"mode": "use",
+"lines": PackedStringArray("INN_0")
+}, {
+"id": "pillow",
+"text_key": "STEP_PILLOW",
+"point": Vector2(912, 477),
+"mode": "use",
+"lines": PackedStringArray("PILLOW_0", "PILLOW_1")
+}, {
+"id": "sleep",
+"text_key": "STEP_SLEEP",
+"point": Vector2(915, 481),
+"mode": "use",
+"lines": PackedStringArray("SLEEP_0", "SLEEP_1", "SLEEP_2", "SLEEP_3", "SLEEP_4", "SLEEP_5", "SLEEP_6", "SLEEP_7")
+}])

@@ -1,0 +1,250 @@
+﻿<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHARACTER_NAME · SEASON</title>
+<style>
+body{margin:0;background:radial-gradient(ellipse at 56% 40%,#749088,#314f50 60%,#102a31);color:#ffdaa0;font:16px Georgia,serif}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}
+header,footer{position:fixed;left:4vw;pointer-events:none}header{top:4vh}footer{bottom:2vh}body.compare header{display:none}body.compare footer p{display:none}
+small{letter-spacing:.2em;color:#edbd78;font-size:11px}h1{font:normal 52px Georgia;margin:6px 0}p{color:#ebdfc7;margin:6px 0}
+button{pointer-events:auto;cursor:pointer;background:#142422dd;border:1px solid #ac9058;border-radius:4px;color:inherit;font:inherit;padding:7px 11px}
+@media(max-aspect-ratio:1/1){header{top:2vh}h1{font-size:26px}p{display:none}footer{bottom:1vh}}
+
+button:hover,button:focus-visible,button[aria-pressed=true]{background:#f4d399;color:#193531}
+</style>
+<canvas></canvas><header><small>THE REALM</small><h1>CHARACTER_NAME</h1><p>PEOPLE · SEASON Territory</p></header>
+<footer><p>Drag to turn or pan &middot; Scroll to zoom</p><button id="compare" aria-pressed="false">Three views</button></footer>
+<script>
+function report(error){document.querySelector('footer p').textContent=String(error).slice(0,180)}
+window.addEventListener('error',e=>report(e.message));window.addEventListener('unhandledrejection',e=>report(e.reason));
+const canvas=document.querySelector('canvas'),gl=canvas.getContext('webgl2',{antialias:true});
+if(!gl){document.querySelector('footer').textContent='Enable WebGL 2 to view the model.';throw Error('WebGL unavailable')}
+const file=Uint8Array.from(atob('ROWAN_MODEL'),c=>c.charCodeAt(0)),len=new DataView(file.buffer).getUint32(12,true);
+const g=JSON.parse(new TextDecoder().decode(file.subarray(20,20+len))),start=28+len;
+function data(i){
+ const a=g.accessors[i],b=g.bufferViews[a.bufferView],array=({5121:Uint8Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array})[a.componentType];
+ return new array(file.buffer,start+(b.byteOffset||0)+(a.byteOffset||0),a.count*({SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16})[a.type]);
+}
+const program=gl.createProgram();
+function shader(type,code){
+ const s=gl.createShader(type);gl.shaderSource(s,'#version 300 es\n'+code);gl.compileShader(s);
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+ gl.attachShader(program,s);
+}
+const modelScale=g.nodes.find(n=>n.name==="CHARACTER_NAME" && n.scale)?.scale[0] || 1;
+const pixie="PEOPLE"==="Pixie";
+if(pixie)document.querySelector('header p').textContent='Pixie · Dreadful Forest';
+shader(gl.VERTEX_SHADER,`
+layout(location=0) in vec3 vertex;
+layout(location=1) in vec3 normal;
+layout(location=2) in vec4 joint;
+layout(location=3) in vec4 weight;
+layout(location=4) in vec2 uv;out vec2 coord;out vec3 worldPos;
+uniform mat4 bones[40];uniform float vertical;uniform vec4 view;out vec3 n;
+void main(){
+ coord=uv;ivec4 j=ivec4(joint);
+ mat4 m=bones[j.x]*weight.x+bones[j.y]*weight.y+bones[j.z]*weight.z+bones[j.w]*weight.w;
+ float c=cos(view.x),s=sin(view.x);
+ mat3 r=mat3(c,0,-s,0,1,0,s,0,c);
+ vec3 shaped=vertex;
+ float head=smoothstep(1.49,1.57,vertex.y);
+ shaped.xz*=1.+.085*head;
+ vec2 eyes=vec2(abs(vertex.x)-.0301,vertex.y-1.624);
+ float lift=exp(-dot(eyes,eyes)*1450.)*smoothstep(.058,.079,vertex.z);
+ shaped.xy+=vec2(sign(vertex.x)*eyes.x*.21,eyes.y*.39)*lift;
+ vec3 p=r*(m*vec4(shaped,1)).xyz;
+ worldPos=p;
+ n=r*mat3(m)*normal;
+ float center=${pixie?'0.83*'+modelScale.toFixed(6)+'+vertical':'1.818*'+modelScale.toFixed(6)+'-.916/view.z-vertical'};
+ gl_Position=vec4((p.x-view.w)*view.y,(p.y-center)*view.z,-p.z*.65,1.);
+}`);
+shader(gl.FRAGMENT_SHADER,`
+precision highp float;in vec3 n;in vec3 worldPos;uniform bool fiber;uniform bool mapped;in vec2 coord;uniform sampler2D skin;uniform sampler2D grain;uniform float cloth;uniform bool face;out vec4 color;uniform vec4 paint;uniform float opacity;
+void main(){
+ vec3 N=normalize(n);if(N.z<0.)N=-N;
+ if(cloth>0.){
+  // Reconstruct the tangent frame after skinning so grain follows each fold.
+  vec3 a=dFdx(worldPos),b=dFdy(worldPos);
+  vec2 u=dFdx(coord),v=dFdy(coord);
+  float hand=sign(u.x*v.y-u.y*v.x);
+  vec3 T=(a*v.y-b*u.y)*hand,B=(b*u.x-a*v.x)*hand;
+  vec3 detail=texture(grain,coord).rgb*2.-1.;
+  if(length(T)>1e-10&&length(B)>1e-10){
+   N=normalize(N+cloth*(normalize(T)*detail.x+normalize(B)*detail.y));
+  }
+ }
+ vec3 key=normalize(vec3(-.55,.8,.7));
+ float d=max(0.,dot(N,key)),rim=pow(max(0.,dot(N,normalize(vec3(.7,.54,-.48)))),2.);
+ vec3 texel=mapped?pow(texture(skin,coord).rgb,vec3(2.2)):vec3(1.);
+ vec3 albedo=paint.rgb*texel;
+ if(face)albedo=texel;
+ float wash=smoothstep(-.22,.48,dot(N,key));
+ float full=.46*wash+.36*d+.18*smoothstep(.57,.96,d);
+ vec3 c=albedo*(vec3(.28,.31,.46)+vec3(.97,.81,.63)*full);
+ c+=vec3(1.,.61,.29)*rim*.27;
+ float spec=max(0.,dot(N,normalize(key+vec3(0.,0.,1.))));
+ c+=smoothstep(.83,1.,spec)*(.012+.14*paint.w)+pow(spec,44.)*(.012+.41*paint.w);
+ c=mix(c,albedo,face?.19:.04);
+ if(cloth>0.){
+  float nap=pow(1.-max(0.,N.z),3.);
+  float glint=pow(spec,19.);
+  c=albedo*(vec3(.33,.35,.43)+vec3(1.,.87,.72)*(.24*wash+.76*d));
+  c+=vec3(1.,.67,.43)*rim*.095;
+  c+=cloth>.7?vec3(.062,.072,.068)*(nap*.65+glint*.14):vec3(.06,.044,.037)*(glint+.18*nap);
+ }
+ if(fiber){
+  // The UV gradient follows each swept section, including plait crossovers.
+  vec3 T=dFdx(worldPos)*dFdy(coord.x)-dFdy(worldPos)*dFdx(coord.x);
+  T=length(T)>1e-11?normalize(T):normalize(vec3(.001,1.,0.)-N*N.y);
+  vec3 H=normalize(key+vec3(0.,0.,1.));
+  float along=dot(T,H);
+  float shine=exp(-14.*along*along)+.44*exp(-55.*pow(abs(abs(along)-.19),2.));
+  c=albedo*(vec3(.36,.31,.37)+vec3(1.13,.94,.76)*(.32*wash+.68*d));
+  c+=mix(vec3(.67),paint.rgb,.64)*(.09*shine*wash*(.2+.8*spec)+.20*rim)*texel.r;
+ }
+ vec3 rgb=pow(max(c,vec3(0.)),vec3(.4545));
+
+ if(opacity<1.)rgb=mix(rgb,vec3(.95,.8,1.),.36+.22*rim);
+ color=vec4(rgb,opacity);
+}`);
+gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
+const uniform=k=>gl.getUniformLocation(program,k),bones=uniform('bones[0]'),view=uniform('view'),paint=uniform('paint');
+function upload(target,i){
+ gl.bindBuffer(target,gl.createBuffer());gl.bufferData(target,data(i),gl.STATIC_DRAW);
+}
+const face=uniform('face'),fiber=uniform('fiber'),mapped=uniform('mapped');
+const uploads=[];
+const images=g.images.map((_,source)=>{
+ const img=g.images[source],b=g.bufferViews[img.bufferView],tex=gl.createTexture();
+ gl.bindTexture(gl.TEXTURE_2D,tex);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));
+ gl.generateMipmap(gl.TEXTURE_2D);
+ const image=new Image();
+ image.src=URL.createObjectURL(new Blob([file.subarray(start+b.byteOffset,start+b.byteOffset+b.byteLength)],{type:img.mimeType}));
+ uploads.push(image.decode().then(()=>{
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+  gl.generateMipmap(gl.TEXTURE_2D);URL.revokeObjectURL(image.src);
+ }).catch(report));
+ return tex;
+});
+const textures=g.textures.map(t=>images[t.source]);
+const cloth=uniform('cloth'),vertical=uniform('vertical');
+gl.uniform1i(uniform('grain'),1);
+const parts=g.meshes[0].primitives.map(p=>{
+ const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+ ['POSITION','NORMAL','JOINTS_0','WEIGHTS_0','TEXCOORD_0'].forEach((name,k)=>{
+  const i=p.attributes[name];if(i===undefined)return;upload(gl.ARRAY_BUFFER,i);gl.enableVertexAttribArray(k);
+  gl.vertexAttribPointer(k,k<2?3:k===4?2:4,g.accessors[i].componentType,false,0,0);
+ });
+ upload(gl.ELEMENT_ARRAY_BUFFER,p.indices);
+ const mat=g.materials[p.material].pbrMetallicRoughness||{};
+ const fiber=g.materials[p.material].name.startsWith('Copper fiber');
+ const normal=textures[g.materials[p.material].normalTexture?.index];
+ return {vao,fiber,normal,alpha:mat.baseColorFactor?.[3]??1,cloth:normal?(g.materials[p.material].name==='Woven cloth'?.82:.58):0,texture:textures[mat.baseColorTexture?.index],face:g.materials[p.material].name.startsWith("Freckled complexion"),indices:g.accessors[p.indices],color:[...(mat.baseColorFactor||[1,1,1]).slice(0,3),mat.metallicFactor??1]};
+}).sort((a,b)=>b.alpha-a.alpha);
+const opacity=uniform('opacity');
+gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+const skin=g.skins[0],bind=data(skin.inverseBindMatrices),ani=g.animations[0],palette=new Float32Array(skin.joints.length*16);
+const tracks=ani.channels.map(c=>{
+ const s=ani.samplers[c.sampler];
+ return {node:g.nodes[c.target.node],path:c.target.path,time:data(s.input),value:data(s.output)};
+});
+function matrix({rotation:[x,y,z,w]=[0,0,0,1],translation:t=[0,0,0],scale:s=[1,1,1]}){
+ return new DOMMatrix([1-2*y*y-2*z*z,2*(x*y+z*w),2*(x*z-y*w),0,
+ 2*(x*y-z*w),1-2*x*x-2*z*z,2*(y*z+x*w),0,
+ 2*(x*z+y*w),2*(y*z-x*w),1-2*x*x-2*y*y,0,...t,1]).scaleSelf(...s);
+}
+function walk(i,parent){
+ const node=g.nodes[i];node.world=parent.multiply(matrix(node));
+ for(const child of node.children||[])walk(child,node.world);
+}
+const el=id=>document.getElementById(id);
+let angles=location.hash==='#compare';
+function updateCompare(){document.body.classList.toggle('compare',angles);el('compare').setAttribute('aria-pressed',String(angles))}
+updateCompare();
+let pan=0,yaw=.12,zoom=1,playing=true,t=0,last=performance.now();
+const lag=skin.joints.map(id=>{
+ const name=g.nodes[id].name,m=/^(fall|plait|curlL|curlR|veilL|veilR)([0-2])$/.exec(name);
+ if(!m)return null;
+ const [gain,rate]={fall:[1,13],plait:[.82,11.8],curlL:[.48,16],curlR:[.47,15],veilL:[1.08,12.1],veilR:[.96,13.6]}[m[1]];
+ return {angle:0,speed:0,gain:gain*[.035,.118,.205][m[2]],freq:rate-1.5*Number(m[2]),limit:gain*[.013,.049,.093][m[2]]};
+});
+if(angles){zoom=1;yaw=0;}
+if(location.hash==="#outfit"){zoom=1.12;yaw=-.32;pan=.09;}
+if(location.hash==="#temple"){zoom=5.08;yaw=-1.12;pan=.013;}
+if(location.hash==="#ear"){zoom=5.8;yaw=-.65;pan=.043;}
+if(location.hash==="#hairline"){zoom=6.8;yaw=0;pan=0;}
+if(location.hash==="#leather"){zoom=3.06;yaw=-.23;pan=.25;}
+function profileView(){solo();zoom=3.75;yaw=-Math.PI/2;pan=.64;}
+function bootView(){solo();zoom=3.8;yaw=.56;pan=1.32;}
+if(location.hash==='#boots')bootView();
+if(location.hash==='#profile')profileView();
+let lastYaw=yaw;
+function draw(now){
+ const elapsed=Math.max(.001,Math.min((now-last)*.001,.1)),turn=yaw-lastYaw;
+ lastYaw=yaw;
+ const steps=Math.ceil(elapsed*120),dt=elapsed/steps;
+ for(const spring of lag){
+  if(!spring)continue;
+  spring.angle=Math.max(-spring.limit,Math.min(spring.limit,spring.angle-(playing&&Math.abs(turn)<.8?turn:0)*spring.gain));
+  for(let k=0;k<steps;k++){
+   spring.speed+=(-spring.angle*spring.freq**2-1.29*spring.freq*spring.speed)*dt;
+   spring.angle+=spring.speed*dt;
+  }
+ }
+ if(playing)t=(t+Math.min((now-last)/1000,.24))%6;last=now;
+ const ratio=Math.min(1.6,devicePixelRatio),w=Math.round(innerWidth*ratio),h=Math.round(innerHeight*ratio);
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
+ for(const {node,path,time,value} of tracks){
+  let i=0;while(i+1<time.length&&time[i+1]<=t)i++;
+  const j=Math.min(i+1,time.length-1),f=i===j?0:(t-time[i])/(time[j]-time[i]),n=path==='rotation'?4:3;
+  let a=Array.from({length:n},(_,k)=>value[i*n+k]*(1-f)+value[j*n+k]*f);
+  if(n===4){let size=Math.hypot(...a);a=a.map(x=>x/size)}
+  node[path]=a;
+ }
+ for(const i of g.scenes[0].nodes)walk(i,new DOMMatrix());
+ skin.joints.forEach((j,k)=>{
+  let world=g.nodes[j].world;
+  if(lag[k]){
+   const root=g.nodes[skin.joints[k]].name.replace(/\d$/,'0');
+   const pivot=g.nodes.find(n=>n.name===root).world;
+   world=new DOMMatrix().translate(pivot.m41,pivot.m42,pivot.m43)
+    .rotateAxisAngle(0,1,0,lag[k].angle*180/Math.PI)
+    .rotateAxisAngle(0,0,1,-lag[k].angle*29)
+    .translate(-pivot.m41,-pivot.m42,-pivot.m43).multiply(world);
+  }
+  palette.set(world.multiply(new DOMMatrix(bind.slice(k*16,k*16+16))).toFloat32Array(),k*16);
+ });
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniformMatrix4fv(bones,false,palette);
+ const panels=angles?[0,-Math.PI/2,Math.PI]:[0];
+ const span=w/panels.length, height=angles?Math.min(h*.91,span*2):h;
+ const scale=zoom/modelScale*(pixie?Math.min(.94,1.32*span/height):(w<h?.79:.97));
+ for(let i=0;i<panels.length;i++){
+ gl.viewport(Math.round(i*span),Math.round((h-height)*.58),Math.round(span),Math.round(height));
+ gl.uniform4f(view,yaw+panels[i],scale*height/span,scale,0);
+ gl.uniform1f(vertical,pixie?modelScale*(.83*(1-1/zoom)-pan):pan);
+ for(const p of parts){
+ gl.uniform1f(opacity,p.alpha);
+ if(p.alpha<1){gl.enable(gl.BLEND);gl.depthMask(false)}
+ gl.bindVertexArray(p.vao);
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,p.normal||textures[0]);
+ gl.activeTexture(gl.TEXTURE0);gl.uniform1f(cloth,p.cloth);
+ gl.bindTexture(gl.TEXTURE_2D,p.texture||textures[0]);gl.uniform1i(mapped,!!p.texture);gl.uniform1i(fiber,p.fiber);gl.uniform1i(face,p.face);gl.uniform4fv(paint,p.color);gl.drawElements(gl.TRIANGLES,p.indices.count,p.indices.componentType,0)}
+ gl.depthMask(true);gl.disable(gl.BLEND);
+ }
+ if(document.hasFocus() && playing)requestAnimationFrame(draw);else setTimeout(()=>requestAnimationFrame(draw),80);
+}
+el('compare').onclick=()=>{pan=0;angles=!angles;updateCompare();zoom=1;yaw=0};
+function solo(){pan=0;angles=false;updateCompare()}
+canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId);
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){yaw+=e.movementX*.012;pan=Math.max(0,Math.min(1.84*(1-1/zoom),pan+2*e.movementY/(innerHeight*zoom)))}};
+canvas.onwheel=e=>{e.preventDefault();zoom=Math.min(7,Math.max(1,zoom*Math.exp(-e.deltaY*.001)));pan=Math.min(pan,1.84*(1-1/zoom))};
+Promise.all(uploads).then(()=>{
+ last=performance.now();draw(last);
+ if(parent!==window)parent.postMessage('realm-model-ready','*');
+});
+</script>
+
+

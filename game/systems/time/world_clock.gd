@@ -12,4 +12,9 @@ func tick(hour: int, delta: float) -> int:
 
 
 func daylight(hour: int) -> float:
-	return clampf(sin((hour - 6.0) * PI / 12.0), 0.0, 1.0)
+	var time := hour + elapsed / SECONDS_PER_HOUR
+	return clampf(sin((time - 6.0) * PI / 12.0), 0.0, 1.0)
+
+
+func minute() -> int:
+	return floori(elapsed * 60.0 / SECONDS_PER_HOUR)

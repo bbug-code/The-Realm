@@ -1,0 +1,106 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://quests/quest_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "little_magic"
+title_key = "QUEST_LITTLE_MAGIC"
+prerequisites = PackedStringArray("lost_pixie")
+objectives = Array[Dictionary]([{
+"id": "ask",
+"text_key": "STEP_ASK",
+"point": Vector2(920, 462),
+"mode": "use",
+"lines": PackedStringArray("ASK_0", "ASK_1")
+}, {
+"id": "wood_job",
+"text_key": "STEP_WOOD_JOB",
+"point": Vector2(901, 458),
+"mode": "use",
+"lines": PackedStringArray("WOOD_JOB_0")
+}, {
+"id": "wood",
+"text_key": "STEP_WOOD",
+"point": Vector2(879, 455),
+"mode": "use",
+"lines": PackedStringArray()
+}, {
+"id": "wood_pay",
+"text_key": "STEP_WOOD_PAY",
+"point": Vector2(901, 458),
+"mode": "use",
+"lines": PackedStringArray("WOOD_PAY_0", "WOOD_PAY_1")
+}, {
+"id": "hunter",
+"text_key": "STEP_HUNTER",
+"point": Vector2(898, 467),
+"mode": "use",
+"lines": PackedStringArray("HUNTER_0", "HUNTER_1")
+}, {
+"id": "trap_one",
+"text_key": "STEP_TRAP_ONE",
+"point": Vector2(883, 482),
+"mode": "use",
+"lines": PackedStringArray("TRAP_ONE_0")
+}, {
+"id": "trap_two",
+"text_key": "STEP_TRAP_TWO",
+"point": Vector2(874, 471),
+"mode": "use",
+"lines": PackedStringArray("TRAP_TWO_0")
+}, {
+"id": "trap_pay",
+"text_key": "STEP_TRAP_PAY",
+"point": Vector2(898, 467),
+"mode": "use",
+"lines": PackedStringArray("TRAP_PAY_0", "TRAP_PAY_1")
+}, {
+"id": "pages",
+"text_key": "STEP_PAGES",
+"point": Vector2(917, 445),
+"mode": "use",
+"lines": PackedStringArray("PAGES_0")
+}, {
+"id": "library",
+"text_key": "STEP_LIBRARY",
+"point": Vector2(917, 131),
+"mode": "use",
+"lines": PackedStringArray("LIBRARY_0")
+}, {
+"id": "book",
+"text_key": "STEP_BOOK",
+"point": Vector2(913, 123),
+"mode": "use",
+"lines": PackedStringArray("BOOK_0", "BOOK_1", "BOOK_2", "BOOK_3", "BOOK_4")
+}, {
+"id": "market",
+"text_key": "STEP_MARKET",
+"point": Vector2(1144, 352),
+"mode": "auto",
+"lines": PackedStringArray("MARKET_0")
+}, {
+"id": "buy",
+"text_key": "STEP_BUY",
+"point": Vector2(1144, 358),
+"mode": "use",
+"lines": PackedStringArray("BUY_0")
+}, {
+"id": "quiet",
+"text_key": "STEP_QUIET",
+"point": Vector2(1133, 346),
+"mode": "auto",
+"lines": PackedStringArray()
+}, {
+"id": "first",
+"text_key": "STEP_FIRST",
+"point": Vector2(0, 0),
+"mode": "item",
+"lines": PackedStringArray("FIRST_0")
+}, {
+"id": "second",
+"text_key": "STEP_SECOND",
+"point": Vector2(0, 0),
+"mode": "item",
+"lines": PackedStringArray("SECOND_0", "SECOND_1", "SECOND_2", "SECOND_3", "SECOND_4", "SECOND_5", "SECOND_6", "SECOND_7", "SECOND_8", "SECOND_9", "SECOND_10", "SECOND_11", "SECOND_12", "SECOND_13", "SECOND_14")
+}])

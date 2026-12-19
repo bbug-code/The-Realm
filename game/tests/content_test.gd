@@ -4,8 +4,8 @@ const DEFINITIONS := [
 	"res://characters/definitions/player.tres",
 	"res://companions/evangeline/evangeline.tres",
 	"res://quests/chapter_01.tres",
-	"res://quests/tutorial.tres",
-	"res://quests/follow_trail.tres",
+	"res://quests/lost_pixie.tres",
+	"res://quests/little_magic.tres",
 	"res://dialogue/pledge.tres",
 	"res://world/definitions/realm.tres",
 	"res://romance/evangeline.tres"
@@ -19,8 +19,8 @@ func _initialize() -> void:
 			quit(1)
 			return
 	var realm = load("res://world/definitions/realm.tres")
-	var tutorial = load("res://quests/tutorial.tres")
-	var follow = load("res://quests/follow_trail.tres")
+	var tutorial = load("res://quests/lost_pixie.tres")
+	var follow = load("res://quests/little_magic.tres")
 	var pledge = load("res://dialogue/pledge.tres")
 	var towns := {}
 	for area in realm.territories:
@@ -30,11 +30,11 @@ func _initialize() -> void:
 		for town in realm.territories[area]:
 			towns[town] = true
 	var valid: bool = realm.territories.size() == 4 and towns.size() == 8
-	valid = valid and not towns.has(realm.castle_id) and towns.has("mossford")
+	valid = valid and not towns.has(realm.castle_id) and towns.has("maplewick")
 	valid = valid and pledge.lines.size() == 5 and pledge.speaker_id == "evangeline"
-	valid = valid and tutorial.objective_by_id("pledge").get("dialogue_id") == pledge.id
+	valid = valid and tutorial.objective_by_id("rescue").get("mode") == "use"
 	valid = valid and follow.prerequisites.has(tutorial.id)
-	valid = valid and towns.has(follow.objective_by_id("reach_mossford").get("target_id"))
+	valid = valid and follow.objective_by_id("second").get("mode") == "item"
 	if not valid:
 		push_error("Check world, tutorial and pledge references.")
 	else:

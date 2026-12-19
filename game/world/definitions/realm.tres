@@ -6,24 +6,26 @@
 script = ExtResource("1_def")
 id = "realm"
 territories = {
-"frostfell": PackedStringArray("rimegate", "belltarn"),
-"elderwood": PackedStringArray("hartwell", "mossford"),
-"sunreach": PackedStringArray("highmere", "amberfall"),
-"saltmere": PackedStringArray("reedwick", "gullhaven")
+"vaelgard": PackedStringArray("ironpeak", "pinehaven"),
+"aurenfall": PackedStringArray("copperwood", "maplewick"),
+"sunspire": PackedStringArray("pearlshore", "peach_grove"),
+"eldoria": PackedStringArray("mistwater", "willowbend")
 }
-castle_id = "crownwatch_castle"
+castle_id = "castle_blackfrost"
 name_keys = {
-"frostfell": "PLACE_FROSTFELL",
-"rimegate": "PLACE_RIMEGATE",
-"belltarn": "PLACE_BELLTARN",
-"elderwood": "PLACE_ELDERWOOD",
-"hartwell": "PLACE_HARTWELL",
-"mossford": "PLACE_MOSSFORD",
-"sunreach": "PLACE_SUNREACH",
-"highmere": "PLACE_HIGHMERE",
-"amberfall": "PLACE_AMBERFALL",
-"saltmere": "PLACE_SALTMERE",
-"reedwick": "PLACE_REEDWICK",
-"gullhaven": "PLACE_GULLHAVEN",
-"crownwatch_castle": "PLACE_CROWNWATCH_CASTLE"
+"vaelgard": "PLACE_VAELGARD",
+"aurenfall": "PLACE_AURENFALL",
+"sunspire": "PLACE_SUNSPIRE",
+"eldoria": "PLACE_ELDORIA",
+"ironpeak": "PLACE_IRONPEAK",
+"pinehaven": "PLACE_PINEHAVEN",
+"copperwood": "PLACE_COPPERWOOD",
+"maplewick": "PLACE_MAPLEWICK",
+"pearlshore": "PLACE_PEARLSHORE",
+"peach_grove": "PLACE_PEACH_GROVE",
+"mistwater": "PLACE_MISTWATER",
+"willowbend": "PLACE_WILLOWBEND",
+"castle_blackfrost": "PLACE_CASTLE_BLACKFROST",
+"autumn_citadel": "PLACE_AUTUMN_CITADEL",
+"the_dreadful_forest": "PLACE_THE_DREADFUL_FOREST"
 }

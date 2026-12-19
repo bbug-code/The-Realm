@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3d map creation · The Realm</title>
+<style>
+@font-face{font-family:ink;src:url('../game/interface/map/Fondamento-Italic.ttf')}
+*{box-sizing:border-box}
+body{margin:0;color:#f7ebd1;background:#121d1f;font:14px Georgia,serif;overflow:hidden}
+button{cursor:pointer;font:inherit;color:inherit;background:none;border:1px solid transparent;padding:10px 15px;border-radius:6px}
+button:hover,button:focus-visible{background:#ffffff13}
+button[aria-pressed=true],button[aria-expanded=true]{background:#e6c38a;color:#26251e}
+header,footer,nav,.row{display:flex;align-items:center;gap:4px}
+header,footer{position:absolute;left:0;right:0;z-index:3;justify-content:space-between;padding:0 2.5vw;background:#111c1df5}
+header{height:66px;top:0;border-bottom:1px solid #dbc38e33}
+footer{height:62px;bottom:0;border-top:1px solid #dbc38e33}
+small,.key{font:11px system-ui;letter-spacing:.17em;text-transform:uppercase;color:#d9b880}
+strong{font:22px ink;margin-right:18px}
+#menu{display:block;position:absolute;top:48px;left:0;background:#1a2828;padding:7px;width:250px;border:1px solid #827253;border-radius:9px;box-shadow:0 10px 32px #0008}
+#menu button{display:flex;width:100%;justify-content:space-between;align-items:center;font-size:17px}
+#menu span{font:11px system-ui;opacity:.8}
+main{position:absolute;inset:66px 0 62px;background:radial-gradient(ellipse at 50% 40%,#4b6060,#233738 60%,#101d20);overflow:hidden;touch-action:none;cursor:grab}
+main:active{cursor:grabbing}
+canvas,#paper,#pins{position:absolute;inset:0}
+#paper{background:url('../game/interface/map/realm.png') no-repeat;filter:drop-shadow(0 8px 16px #0006)}
+#pins,aside{pointer-events:none}
+#pins span{position:absolute;white-space:nowrap;transform:translate(-50%,-100%);font:17px ink;background:#13201ee8;border:1px solid #e4c384aa;padding:4px 11px;border-radius:5px;box-shadow:0 3px 10px #0003}
+#pins span:after{content:'';position:absolute;left:50%;top:100%;height:18px;border-left:1px solid #ffebbc}
+#pins span:before{content:'';position:absolute;left:calc(50% - 3px);top:calc(100% + 16px);width:6px;height:6px;background:#ffe6a6;box-shadow:0 0 0 2px #543818;border-radius:50%}
+aside{position:absolute;top:5%;left:3%;text-shadow:0 2px 7px #0e1919,0 1px 3px #0e1919}
+h1{font:clamp(32px,4vw,68px) ink;margin:0}
+#hint{font:12px system-ui;color:#d2d6ca}
+#tools{position:absolute;right:2.5%;bottom:5%;display:grid;gap:4px}
+#tools button,#north{background:#111e1fe8;border:1px solid #c6a97477;font-size:21px;padding:7px 12px}
+#north{position:absolute;right:2.5%;top:5%;border-radius:50%;width:58px;height:58px;font-size:13px;color:#f2d395}
+#arrow{display:block;font-size:22px;line-height:1}
+#status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#142324;padding:18px;border-radius:8px}
+[hidden]{display:none!important}
+@media(max-width:930px){#hint,header small,strong{display:none}button{padding:9px 8px}footer{justify-content:center}footer nav{overflow:auto;white-space:nowrap}aside{top:2%}}
+@media(max-width:540px){body{font-size:12px}header,footer{padding:0 4px}button{padding:8px 5px}#pins span{font-size:13px}#north{width:44px;height:48px;padding:3px}}
+#views{overflow-x:auto;white-space:nowrap}
+@media(max-width:1150px){#hint{display:none}}
+@media(max-width:580px){#land{font-size:0}#land:after{content:"3D";font-size:12px}}
+</style></head>
+<body>
+<header><div class="row"><strong>The Realm</strong><div style="position:relative">
+<button id="territories" aria-controls="menu" aria-expanded="false">Territories ▾</button><nav id="menu" hidden></nav></div></div>
+<small>3D map creation</small>
+<nav><button id="land">3D landscape</button><button id="citadel">Citadel</button><button id="reference">Parchment</button><button id="labels">Labels</button></nav></header>
+<main><canvas id="scene"></canvas><div id="paper" hidden></div><div id="pins"></div>
+<aside><small id="season"></small><h1 id="name"></h1></aside>
+<button id="north" title="Face north"><span id="arrow">▲</span>N</button>
+<div id="tools"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" title="Fit territory" aria-label="Fit territory">⌂</button></div>
+<div id="status">Preparing the woodland…</div></main>
+<footer><nav id="views"></nav><span id="hint"></span></footer>
+<script src="aurenfall/three.min.js"></script><script src="aurenfall/materials.js"></script><script src="aurenfall/landscape.js"></script><script src="aurenfall/towns.js"></script><script src="aurenfall/citadel.js"></script><script src="aurenfall/library.js"></script><script src="aurenfall/viewer.js"></script></body></html>

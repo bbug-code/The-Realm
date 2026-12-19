@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Character Creation</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f0cc8c;--line:#cdaa6845;--dim:#b5c7be}
+body{margin:0;background:#0b1b20;color:#fff0d5;font:17px Georgia,serif;display:grid;grid-template-columns:clamp(285px,24vw,360px) 1fr;height:100dvh}
+aside{overflow:auto;background:linear-gradient(150deg,#183534,#0b1b20 70%);border-right:1px solid var(--line);padding:30px 22px}
+small,label,h3{font:600 11px system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(25px,2.1vw,33px) Georgia;margin:9px 0 24px}
+nav{display:flex;margin-bottom:24px}
+button,select,a{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;padding:10px;text-decoration:none}
+button:hover,a:hover,select:hover{background:#f3ce8e16}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--gold)}
+nav button{flex:1;border-bottom:1px solid var(--line);padding:12px 0}
+nav button[aria-pressed=true]{color:var(--gold);border-bottom:2px solid var(--gold);background:#ffffff08}
+select{display:block;width:100%;background:#152e30;border:1px solid var(--line);margin:9px 0 0;border-radius:4px}
+option{background:#142b2c}
+h3{margin:26px 0 8px}
+.entry{width:100%;display:flex;align-items:center;gap:13px;text-align:left;border:1px solid transparent;border-radius:4px}
+.entry[aria-current=true]{border-color:#dbb77596;background:#c59a5020;color:var(--gold)}
+.entry img,.swatch{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid #d5b67f80}
+.entry img{object-position:50% 10%}
+.entry span:last-child{flex:1}
+em,.empty{font:13px/1.5 system-ui;color:var(--dim);display:block}
+.empty{padding:4px 0 13px;border-bottom:1px solid var(--line)}
+main{min-height:0;min-width:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at top,#36514a,#102329 80%)}
+#bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 24px;background:#102427;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#bar button,#bar a{font-size:15px;border:1px solid var(--line);border-radius:3px;display:inline-block;margin:2px}
+#bar [aria-pressed=true]{color:#122224;background:var(--gold)}
+#bar a[hidden]{display:none}
+#view iframe{width:100%;height:100%;border:0}
+#view:has(iframe){grid-template:minmax(0,1fr) / minmax(0,1fr)}
+#view{flex:1;min-height:0;display:grid;place-items:center;overflow:auto}
+.sheet{width:100%;height:100%;border:0;display:block;min-height:0;object-fit:contain}
+#view:has(.sheet){grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+article{padding:30px;text-align:center;max-width:600px}
+h2{font-size:36px;font-weight:normal;color:var(--gold);margin:12px 0}
+p{line-height:1.55;color:#eadfc9}
+svg{width:min(38vh,100%);display:block;margin:auto}
+@media(max-width:740px){body{display:block;height:auto}aside{max-height:45dvh;padding:14px}main{height:70dvh}h1,nav{margin-bottom:12px}h3{margin-top:12px}#bar{padding:8px}}
+</style>
+</head>
+<body>
+<aside>
+<small>✧ &nbsp; The Realm</small>
+<h1>Character Creation</h1>
+<nav aria-label="Collections">
+<button id="regions">Territories</button><button id="party">Companion</button>
+</nav>
+<label id="filter">Territory<select id="territory">
+<option>All territories</option><option>Vaelgard</option><option>Aurenfall</option>
+<option>Eldoria</option><option>Sunspire</option><option>Dreadful Forest</option>
+</select></label>
+<div id="list"></div>
+</aside>
+<main><div id="bar"></div><div id="view"></div></main>
+<script src="concept-art.js"></script>
+<script>
+const byId=id=>document.getElementById(id);
+const regions=byId('regions'), party=byId('party'), filter=byId('filter'), territory=byId('territory');
+const list=byId('list'), bar=byId('bar'), view=byId('view');
+const entries=[
+ ...window.conceptArt,
+ {name:'Chestnut',group:'Animals',detail:'Horse',coat:'#a74c2a',mane:'#692e1e',companion:true},
+ {name:'Dapple Gray',group:'Animals',detail:'Horse',coat:'#9da5a7',mane:'#434849',dapple:true,companion:true},
+ {name:'Black with a White Blaze',group:'Animals',detail:'Horse',coat:'#272932',mane:'#13151c',blaze:true,companion:true}
+];
+let companions=false;
+function showMenu(){
+ regions.setAttribute('aria-pressed',!companions);
+ party.setAttribute('aria-pressed',companions);
+ filter.hidden=companions;
+ list.replaceChildren();
+ const visible=entries.filter(item=>companions?item.companion:!territory.selectedIndex||item.home===territory.value);
+ const byHome=!companions&&!territory.selectedIndex;
+ const groups=byHome?['Unassigned',...Array.from(territory.options).slice(1).map(o=>o.value),'Animals']:
+              ['Characters','Animals','Lesser Fae'];
+ for(const group of groups){
+  const items=visible.filter(item=>byHome?(item.home||(item.image?'Unassigned':item.group))===group:item.group===group);
+  if(!items.length)continue;
+  const heading=document.createElement('h3');
+  heading.textContent=companions&&group==='Animals'?'Horses':group;
+  list.append(heading);
+  for(const item of items){
+   const button=document.createElement('button');
+   button.className='entry';
+   const icon=item.image?'<img alt="" src="'+item.image+'">':'<span class="swatch" style="background:'+item.coat+'"></span>';
+   button.innerHTML=icon+'<span>'+item.name+'<em>'+[item.race||item.detail,item.town].filter(Boolean).join(' &middot; ')+'</em></span>';
+   button.onclick=()=>{
+    for(const row of list.querySelectorAll('button')) row.setAttribute('aria-current',row===button);
+    display(item);
+   };
+   list.append(button);
+  }
+ }
+ const first=list.querySelector('button');
+ if(first) first.click();
+ else{
+  bar.textContent=territory.value;
+  view.innerHTML='<article><small>The Realm</small><h2>'+territory.value+'</h2><p>No characters, animals or lesser fae have been assigned here yet.</p></article>';
+ }
+}
+function display(item){
+ bar.replaceChildren();view.replaceChildren();
+ const title=document.createElement('span');title.textContent=[item.name,item.town,item.home].filter(Boolean).join('  ·  ');bar.append(title);
+ if(item.image){
+  const controls=document.createElement('div');
+  const link=document.createElement('a');
+  link.textContent='Full size';
+  link.target='_blank';
+  link.rel='noopener';
+  const img=new Image();
+  img.className='sheet';
+  view.append(img);
+  const views={'Concept Art':item.image,...item.views,'3D Model':item.model};
+  for(const [label,path] of Object.entries(views)){
+   const button=document.createElement('button');
+   button.textContent=label;
+   button.onclick=()=>{
+    for(const b of controls.querySelectorAll('button')) b.setAttribute('aria-pressed',b===button);
+    link.hidden=!path;
+    if(!path){
+     view.innerHTML='<article><small>3D Model</small><h2>In development</h2></article>';
+     return;
+    }
+    link.href=path;
+    if(label==='3D Model'){
+     const frame=document.createElement('iframe');
+     frame.title=item.name+' 3D model';
+     frame.src=path;
+     view.replaceChildren(frame);
+    }else{
+     img.alt=item.name+' - '+label;
+     img.src=path;
+     view.replaceChildren(img);
+    }
+   };
+   controls.append(button);
+  }
+  controls.append(link);
+  bar.append(controls);
+  controls.firstElementChild.click();
+ }else{
+  view.innerHTML='<article>'+horse(item)+'<small>A Whistle Away · Coat study</small><h2>'+item.name+'</h2><p>One of three horses offered by the stable keeper after you bring the herd home. Whistle to call your chosen mount.</p></article>';
+ }
+}
+function horse(item){
+ return `<svg viewBox="0 0 300 300" role="img" aria-label="${item.name} horse illustration">
+ <defs><pattern id="dapple" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r="5" fill="#ffffff38"/><circle cx="17" cy="18" r="4" fill="#fff3"/></pattern></defs>
+ <circle cx="150" cy="145" r="128" fill="#ecd8ac" stroke="#b59156" stroke-width="5"/>
+ <path fill="${item.mane}" d="M145 72 Q241 57 275 177 L245 148 Q275 186 271 223 L236 187 L251 237 L189 243Z"/>
+ <path id="neck" fill="${item.coat}" d="M100 257 Q156 210 149 153 L119 173 L73 218 Q50 231 36 201 L62 156 L85 93 L83 48 Q104 51 111 78 L136 73 L157 32 Q171 54 157 80 Q221 90 243 233 Q191 289 100 257Z"/>
+ ${item.dapple?'<use href="#neck" fill="url(#dapple)" style="mix-blend-mode:screen;opacity:.18"/><path fill="url(#dapple)" d="M175 112Q214 130 234 231L157 245Z"/>':''}
+ <path fill="#0003" d="M129 171 Q175 142 173 119 Q184 200 126 235 L150 156Z"/>
+ ${item.blaze?'<path fill="#fff8df" d="M86 99 L101 107 L82 148 L53 201 L43 195 L64 157Z"/>':''}
+ <path fill="${item.mane}" d="M157 80 Q120 52 80 94 L62 125 L99 94 L92 108Z"/>
+ <path fill="#181417" d="M96 122 Q109 106 122 116 Q108 132 96 122"/><circle cx="108" cy="118" r="2.5" fill="white"/>
+ <ellipse cx="55" cy="196" rx="5" ry="8" transform="rotate(30 55 196)" fill="#181417"/>
+ <path d="M48 215 Q61 216 69 208" stroke="#181417" stroke-width="3" fill="none"/></svg>`;
+}
+regions.onclick=()=>{companions=false;showMenu()};
+party.onclick=()=>{companions=true;showMenu()};
+territory.onchange=showMenu;
+showMenu();
+</script>
+</body>
+</html>

@@ -1,11 +1,470 @@
-# Draft English text for the tutorial and first test destination.
 msgid ""
 msgstr ""
 "Project-Id-Version: The Realm\n"
 "Language: en\n"
-"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
+
+msgid "STEP_RIVER"
+msgstr "Walk to the river  ·  WASD to move, mouse to look"
+
+msgid "RIVER_0"
+msgstr "Traveler|Ten years… and I still have that dream."
+
+msgid "STEP_WASH"
+msgstr "Wash your face in the river"
+
+msgid "WASH_0"
+msgstr "Traveler|Let’s see what’s left…"
+
+msgid "STEP_BREAD"
+msgstr "Open your satchel with I and eat the stale bread"
+
+msgid "BREAD_0"
+msgstr "Traveler|That’ll have to do."
+
+msgid "BREAD_1"
+msgstr "Field notes|A tear in the boundary, west of the river. Another sighting, another chance to find out what killed my family."
+
+msgid "STEP_TEAR"
+msgstr "Investigate the tear in the boundary"
+
+msgid "TEAR_0"
+msgstr "Unknown|Help…"
+
+msgid "TEAR_1"
+msgstr "Unknown|…please…"
+
+msgid "TEAR_2"
+msgstr "Traveler|Someone’s inside."
+
+msgid "STEP_ENTER"
+msgstr "Climb through the tear"
+
+msgid "ENTER_0"
+msgstr "The Dreadful Forest|No birds. No leaves. Just a faint whimper, somewhere in the fog."
+
+msgid "STEP_FIND"
+msgstr "Follow the whimpering to the purple light"
+
+msgid "FIND_0"
+msgstr "Traveler|What in the world…?"
+
+msgid "FIND_1"
+msgstr "The cage|With each pulse of purple light the tiny woman slumps a little lower."
+
+msgid "STEP_RESCUE"
+msgstr "Pry open the cage with your small dagger"
+
+msgid "RESCUE_0"
+msgstr "Traveler|A pixie…? But that’s impossible."
+
+msgid "RESCUE_1"
+msgstr "The Dreadful Forest|A howl. A second, much closer. Something crashes through the trees."
+
+msgid "RESCUE_2"
+msgstr "Traveler|Sorry, little one."
+
+msgid "RESCUE_3"
+msgstr "Satchel|You tuck the unconscious pixie into your satchel. Run!"
+
+msgid "STEP_ESCAPE"
+msgstr "Hold Shift to sprint back through the tear"
+
+msgid "STEP_WATER"
+msgstr "Reach the water before the shadow wolf catches you"
+
+msgid "WATER_0"
+msgstr "The river|The wolf skids down the bank. Where its paws touch the water, black smoke rises. In seconds it’s gone."
+
+msgid "STEP_CHECK"
+msgstr "Get out of the river and check the pixie"
+
+msgid "CHECK_0"
+msgstr "Traveler|Still with me, little one?"
+
+msgid "CHECK_1"
+msgstr "Satchel|Her chest rises. She’s breathing."
+
+msgid "CHECK_2"
+msgstr "Traveler|Come on. Let’s get you somewhere warm."
+
+msgid "STEP_TOWN"
+msgstr "Travel to Maplewick’s fountain"
+
+msgid "TOWN_0"
+msgstr "Maplewick|Above the chatter of the square you hear a vendor calling out the last of today’s hot meals."
+
+msgid "STEP_MEAL"
+msgstr "Buy food at the stalls  ·  1 coin"
+
+msgid "MEAL_0"
+msgstr "Vendor|Here, eat while it’s hot. You look like you’ve had a long day."
+
+msgid "MEAL_1"
+msgstr "Health|Food restores health. The meal brings you back to full strength."
+
+msgid "STEP_INN"
+msgstr "Rent a room at the Maplewick inn  ·  2 coins"
+
+msgid "INN_0"
+msgstr "Innkeeper|There’s a fire in the room upstairs. Take as long as you need to warm up."
+
+msgid "STEP_PILLOW"
+msgstr "Set a pillow beside the fire and lay the pixie down"
+
+msgid "PILLOW_0"
+msgstr "Traveler|I wish I knew how to help you."
+
+msgid "PILLOW_1"
+msgstr "Traveler|I suppose we’ll figure something out tomorrow."
+
+msgid "STEP_SLEEP"
+msgstr "Sleep until morning"
+
+msgid "SLEEP_0"
+msgstr "Quest complete|The Lost Pixie"
+
+msgid "SLEEP_1"
+msgstr "Morning at the inn|The little pixie stirs on her pillow. Her wings tremble as she tries to sit up."
+
+msgid "SLEEP_2"
+msgstr "Traveler|Hey… easy. You’re safe."
+
+msgid "SLEEP_3"
+msgstr "Pixie|Need…"
+
+msgid "SLEEP_4"
+msgstr "Pixie|…magic…"
+
+msgid "SLEEP_5"
+msgstr "Pixie|…crystal…"
+
+msgid "SLEEP_6"
+msgstr "Traveler|A magic crystal?"
+
+msgid "SLEEP_7"
+msgstr "Satchel|She slips back into sleep. You carefully tuck her inside."
+
+msgid "QUEST_LOST_PIXIE"
+msgstr "The Lost Pixie"
+
+msgid "STEP_ASK"
+msgstr "Ask about crystals in Maplewick"
+
+msgid "ASK_0"
+msgstr "Vendor|Try the harvest market up at the Autumn Citadel. Look for the little orange stones. Three coins apiece."
+
+msgid "ASK_1"
+msgstr "Traveler|I’ll need work."
+
+msgid "STEP_WOOD_JOB"
+msgstr "A Helping Hand  ·  Speak to the resident"
+
+msgid "WOOD_JOB_0"
+msgstr "Resident|Would you bring me some firewood? I used to go myself. After the last deaths, I won’t go near those trees."
+
+msgid "STEP_WOOD"
+msgstr "Gather firewood west of the square"
+
+msgid "STEP_WOOD_PAY"
+msgstr "Return the firewood"
+
+msgid "WOOD_PAY_0"
+msgstr "Resident|Thank you. Two coins, as promised."
+
+msgid "WOOD_PAY_1"
+msgstr "Job complete|A Helping Hand  ·  +2 coins"
+
+msgid "STEP_HUNTER"
+msgstr "An Empty Snare  ·  Meet the hunter by the pen"
+
+msgid "HUNTER_0"
+msgstr "Hunter|There used to be so many deer in these woods, you could hardly walk a mile without startling one."
+
+msgid "HUNTER_1"
+msgstr "Hunter|I’ve been out three mornings now. Haven’t seen so much as a rabbit. Help me bring the traps in?"
+
+msgid "STEP_TRAP_ONE"
+msgstr "Retrieve the first snare"
+
+msgid "TRAP_ONE_0"
+msgstr "Empty snare|The bait is untouched."
+
+msgid "STEP_TRAP_TWO"
+msgstr "Retrieve the second snare"
+
+msgid "TRAP_TWO_0"
+msgstr "Empty snare|A dark paw print in the mud. Far too big for an ordinary wolf."
+
+msgid "STEP_TRAP_PAY"
+msgstr "Bring the snares to the hunter"
+
+msgid "TRAP_PAY_0"
+msgstr "Hunter|Another wolf? My grandmother remembered when it started, a hundred years ago. Every year there’s less game and more graves."
+
+msgid "TRAP_PAY_1"
+msgstr "Job complete|An Empty Snare  ·  +2 coins"
+
+msgid "STEP_PAGES"
+msgstr "Forgotten Pages  ·  Collect the manuscripts"
+
+msgid "PAGES_0"
+msgstr "Archivist|These belong in Copperwood. Follow the firefly stairs up into the library tree."
+
+msgid "STEP_LIBRARY"
+msgstr "Deliver the manuscripts to Copperwood’s treehouse library"
+
+msgid "LIBRARY_0"
+msgstr "Librarian|These pages are older than the war over land between Winter and Summer. Come in. There’s something you should see."
+
+msgid "STEP_BOOK"
+msgstr "Examine the illustrated history"
+
+msgid "BOOK_0"
+msgstr "Ancient history|Before the black castle, no crown ruled the forest. All natural magic flowed from it."
+
+msgid "BOOK_1"
+msgstr "Librarian|When the king’s fog killed the forest, our connection to magic was lost. The seasons endured. Their power lives in royal blood."
+
+msgid "BOOK_2"
+msgstr "Manuscript|A tiny winged woman in a dress of white petals. Beneath the drawing, a single word. Pixie."
+
+msgid "BOOK_3"
+msgstr "Traveler|Just like her…"
+
+msgid "BOOK_4"
+msgstr "Job complete|Forgotten Pages  ·  +2 coins"
+
+msgid "STEP_MARKET"
+msgstr "Reach the harvest market at the Autumn Citadel"
+
+msgid "MARKET_0"
+msgstr "Merchant|Small magic crystals? I have two left."
+
+msgid "STEP_BUY"
+msgstr "Buy two orange magic crystals  ·  6 coins"
+
+msgid "BUY_0"
+msgstr "Traveler|Let’s find somewhere quiet."
+
+msgid "STEP_QUIET"
+msgstr "Find a quiet spot by the garden"
+
+msgid "STEP_FIRST"
+msgstr "Open the satchel and lay one crystal on the pixie"
+
+msgid "FIRST_0"
+msgstr "Satchel|The orange stone glows and dissolves into sparks. Her fingers stir. Slowly, she opens her eyes."
+
+msgid "STEP_SECOND"
+msgstr "Give her the second crystal from your satchel"
+
+msgid "SECOND_0"
+msgstr "Pixie|You came back…"
+
+msgid "SECOND_1"
+msgstr "Traveler|You gave me quite a fright, little one."
+
+msgid "SECOND_2"
+msgstr "Pixie|You heard me calling?"
+
+msgid "SECOND_3"
+msgstr "Traveler|Just barely."
+
+msgid "SECOND_4"
+msgstr "Pixie|I thought I would be there forever."
+
+msgid "SECOND_5"
+msgstr "Traveler|What’s your name?"
+
+msgid "SECOND_6"
+msgstr "Pixie|Evangeline."
+
+msgid "SECOND_7"
+msgstr "Traveler|Are there others like you?"
+
+msgid "SECOND_8"
+msgstr "Evangeline|I haven’t seen another pixie in… oh, I don’t know how long."
+
+msgid "SECOND_9"
+msgstr "Evangeline|It was so dark. So very quiet."
+
+msgid "SECOND_10"
+msgstr "Evangeline|I’d almost forgotten what the sunlight felt like."
+
+msgid "SECOND_11"
+msgstr "Evangeline|You saved my life. I’m forever in your debt."
+
+msgid "SECOND_12"
+msgstr "Evangeline|If you’ll have me… I’d like to stay with you."
+
+msgid "SECOND_13"
+msgstr "Traveler|I haven’t had company in a very long time."
+
+msgid "SECOND_14"
+msgstr "Traveler|I’d like that."
+
+msgid "QUEST_LITTLE_MAGIC"
+msgstr "A Little Bit of Magic"
+
+msgid "STEP_CAMP"
+msgstr "Find a clearing below the citadel  ·  G for Follow Trail"
+
+msgid "CAMP_0"
+msgstr "Aurenfall|Evangeline watches a leaf turn slowly in the air. She reaches out as it drifts past."
+
+msgid "STEP_KINDLING"
+msgstr "Gather wood for the fire"
+
+msgid "STEP_BEDROLL"
+msgstr "Set up your sleeping bag"
+
+msgid "STEP_LIGHT"
+msgstr "Light the campfire"
+
+msgid "LIGHT_0"
+msgstr "By the Firelight|For the first time in ten years, you aren’t eating dinner alone."
+
+msgid "STEP_TALK"
+msgstr "Sit beside Evangeline"
+
+msgid "TALK_0"
+msgstr "Evangeline|Why were you there?"
+
+msgid "TALK_1"
+msgstr "Traveler|In the forest?"
+
+msgid "TALK_2"
+msgstr "Evangeline|Everyone used to run away from it."
+
+msgid "TALK_3"
+msgstr "Traveler|Ten years ago, something came out of that forest."
+
+msgid "TALK_4"
+msgstr "Traveler|It killed my mother. My father. My little sister."
+
+msgid "TALK_5"
+msgstr "Traveler|I’ve spent most of my life trying to understand why."
+
+msgid "TALK_6"
+msgstr "Evangeline|The wolves…"
+
+msgid "TALK_7"
+msgstr "Traveler|You know about them?"
+
+msgid "TALK_8"
+msgstr "Evangeline|I remember when he made them."
+
+msgid "TALK_9"
+msgstr "Traveler|Who?"
+
+msgid "TALK_10"
+msgstr "Evangeline|The king."
+
+msgid "TALK_11"
+msgstr "Evangeline|It wasn’t always like that. The forest, I mean. It was beautiful."
+
+msgid "TALK_12"
+msgstr "Evangeline|The dryads tended the trees. The lesser fae lived among the roots. No king or queen ruled us."
+
+msgid "TALK_13"
+msgstr "Evangeline|There used to be so many of us that the woods would sing at dusk."
+
+msgid "TALK_14"
+msgstr "Evangeline|And then he came."
+
+msgid "TALK_15"
+msgstr "Evangeline|The black fog seeped from his castle. Wherever it touched, the earth died. Everyone fled except the dryads and us."
+
+msgid "TALK_16"
+msgstr "Evangeline|He sent the wolves after the dryads. They hunted down every last one."
+
+msgid "TALK_17"
+msgstr "Evangeline|We couldn’t save them. We couldn’t save our home either."
+
+msgid "TALK_18"
+msgstr "Evangeline|But we thought… perhaps we could save everything else."
+
+msgid "TALK_19"
+msgstr "Evangeline|Every pixie gave their magic. We bound the boundary to our lives. If he killed us all, it would hold forever."
+
+msgid "TALK_20"
+msgstr "Traveler|The boundary…"
+
+msgid "TALK_21"
+msgstr "Evangeline|You’ve seen it?"
+
+msgid "TALK_22"
+msgstr "Traveler|It’s how I found you."
+
+msgid "TALK_23"
+msgstr "Evangeline|What do you mean?"
+
+msgid "TALK_24"
+msgstr "Traveler|There was a tear."
+
+msgid "TALK_25"
+msgstr "Evangeline|A tear?"
+
+msgid "TALK_26"
+msgstr "Traveler|Just large enough to climb through."
+
+msgid "TALK_27"
+msgstr "Evangeline|But… that shouldn’t be possible."
+
+msgid "TALK_28"
+msgstr "Traveler|There are others. I think there have been for years."
+
+msgid "TALK_29"
+msgstr "Evangeline|Then something is terribly wrong."
+
+msgid "QUEST_FIRELIGHT"
+msgstr "By the Firelight"
+
+msgid "PLACE_VAELGARD"
+msgstr "Vaelgard"
+
+msgid "PLACE_AURENFALL"
+msgstr "Aurenfall"
+
+msgid "PLACE_SUNSPIRE"
+msgstr "Sunspire"
+
+msgid "PLACE_ELDORIA"
+msgstr "Eldoria"
+
+msgid "PLACE_IRONPEAK"
+msgstr "Ironpeak"
+
+msgid "PLACE_PINEHAVEN"
+msgstr "Pinehaven"
+
+msgid "PLACE_COPPERWOOD"
+msgstr "Copperwood"
+
+msgid "PLACE_MAPLEWICK"
+msgstr "Maplewick"
+
+msgid "PLACE_PEARLSHORE"
+msgstr "Pearlshore"
+
+msgid "PLACE_PEACH_GROVE"
+msgstr "Peach Grove"
+
+msgid "PLACE_MISTWATER"
+msgstr "Mistwater"
+
+msgid "PLACE_WILLOWBEND"
+msgstr "Willowbend"
+
+msgid "PLACE_CASTLE_BLACKFROST"
+msgstr "Castle Blackfrost"
+
+msgid "PLACE_AUTUMN_CITADEL"
+msgstr "Autumn Citadel"
+
+msgid "PLACE_THE_DREADFUL_FOREST"
+msgstr "The Dreadful Forest"
 
 msgid "CHARACTER_EVANGELINE"
 msgstr "Evangeline"
@@ -32,49 +491,10 @@ msgid "PLEDGE_DUSK"
 msgstr "There used to be so many of us that the woods would sing at dusk."
 
 msgid "PLEDGE_LAST_PIXIE"
-msgstr "I'm the last pixie in all the Realm."
+msgstr "I haven't seen another pixie in ages."
 
 msgid "PLEDGE_DEBT"
 msgstr "You saved my life. I'm forever in your debt."
 
 msgid "PLEDGE_FOREVER"
 msgstr "Wherever you go, I'll be at your side. Forever."
-
-msgid "PLACE_FROSTFELL"
-msgstr "Frostfell"
-
-msgid "PLACE_RIMEGATE"
-msgstr "Rimegate"
-
-msgid "PLACE_BELLTARN"
-msgstr "Belltarn"
-
-msgid "PLACE_ELDERWOOD"
-msgstr "Elderwood"
-
-msgid "PLACE_HARTWELL"
-msgstr "Hartwell"
-
-msgid "PLACE_MOSSFORD"
-msgstr "Mossford"
-
-msgid "PLACE_SUNREACH"
-msgstr "Sunreach"
-
-msgid "PLACE_HIGHMERE"
-msgstr "Highmere"
-
-msgid "PLACE_AMBERFALL"
-msgstr "Amberfall"
-
-msgid "PLACE_SALTMERE"
-msgstr "Saltmere"
-
-msgid "PLACE_REEDWICK"
-msgstr "Reedwick"
-
-msgid "PLACE_GULLHAVEN"
-msgstr "Gullhaven"
-
-msgid "PLACE_CROWNWATCH_CASTLE"
-msgstr "Crownwatch Castle"

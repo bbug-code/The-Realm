@@ -1,10 +1,12 @@
 extends RefCounted
 ## Values shared by loaded regions. Keep temporary paths and UI toggles out of saves.
 
+const Clock = preload("res://systems/time/world_clock.gd")
 const SCHEMA_VERSION := 1
 
 var hour: int = 8
-var location_id: String = "mossford"
+var hour_elapsed := 0.0
+var location_id: String = "aurenfall"
 var position: Vector3 = Vector3.ZERO
 var appearance: Dictionary = {}
 var evangeline_status: String = "absent"
@@ -48,6 +50,7 @@ func snapshot() -> Dictionary:
 	return {
 		"version": SCHEMA_VERSION,
 		"hour": hour,
+		"hour_elapsed": hour_elapsed,
 		"location_id": location_id,
 		"position": [position.x, position.y, position.z],
 		"appearance": appearance,
@@ -76,6 +79,9 @@ func restore(data: Dictionary) -> Error:
 		return ERR_FILE_CORRUPT
 	if data.hour < 0 or data.hour >= 24 or data.hour != int(data.hour):
 		return ERR_FILE_CORRUPT
+	var elapsed = data.get("hour_elapsed", 0.0)
+	if not _is_number(elapsed) or elapsed < 0 or elapsed >= Clock.SECONDS_PER_HOUR:
+		return ERR_FILE_CORRUPT
 	if not data.get("position") is Array or data.position.size() != 3:
 		return ERR_FILE_CORRUPT
 	for component in data.position:
@@ -90,6 +96,7 @@ func restore(data: Dictionary) -> Error:
 	if data.quest_stages.get("tutorial") != stages[data.evangeline_status]:
 		return ERR_FILE_CORRUPT
 	hour = int(data.hour)
+	hour_elapsed = float(elapsed)
 	location_id = data.location_id
 	position = point
 	appearance = data.appearance.duplicate(true)

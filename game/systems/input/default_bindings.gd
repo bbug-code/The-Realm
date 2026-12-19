@@ -4,8 +4,8 @@ extends RefCounted
 const KEYS := {
 	"walk_left": KEY_A, "walk_right": KEY_D, "walk_forward": KEY_W, "walk_back": KEY_S,
 	"turn_left": KEY_LEFT, "turn_right": KEY_RIGHT, "switch_camera": KEY_V,
-	"interact": KEY_E, "toggle_guidance": KEY_G, "toggle_map": KEY_M,
-	"quick_save": KEY_F5, "quick_load": KEY_F9, "wait_six_hours": KEY_T
+	"interact": KEY_E, "toggle_guidance": KEY_G, "switch_view_map": KEY_TAB, "toggle_map": KEY_M,
+	"pause_game": KEY_P, "quick_save": KEY_F5, "quick_load": KEY_F9, "wait_six_hours": KEY_T
 }
 const BUTTONS := {
 	"switch_camera": JOY_BUTTON_RIGHT_STICK, "interact": JOY_BUTTON_A,

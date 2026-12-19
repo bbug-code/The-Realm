@@ -1,10 +1,17 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=14 format=3]
 
+[ext_resource type="Script" path="res://interface/menu/main_menu.gd" id="10"]
+[ext_resource type="Texture2D" path="res://interface/menu/elderwood.png" id="11"]
 [ext_resource type="Script" path="res://main.gd" id="1"]
 [ext_resource type="PackedScene" path="res://characters/player/player.tscn" id="2"]
-[ext_resource type="Script" path="res://world/environment/test_field.gd" id="3"]
+[ext_resource type="PackedScene" path="res://world/regions/aurenfall/aurenfall.scn" id="7"]
+[ext_resource type="Script" path="res://world/regions/aurenfall/terrain.gd" id="3"]
 [ext_resource type="Script" path="res://companions/trail_preview.gd" id="4"]
 [ext_resource type="Script" path="res://interface/map/field_map.gd" id="5"]
+[ext_resource type="PackedScene" path="res://characters/evangeline/evangeline.glb" id="6_pixie"]
+
+[ext_resource type="Script" path="res://interface/chapter_hud.gd" id="8"]
+[ext_resource type="Script" path="res://interface/map/atlas.gd" id="9"]
 
 [sub_resource type="Environment" id="Sky"]
 background_mode = 1
@@ -12,15 +19,6 @@ background_color = Color(0.45, 0.64, 0.73, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.8, 0.9, 1, 1)
 ambient_light_energy = 0.5
-
-[sub_resource type="StandardMaterial3D" id="PixieLight"]
-shading_mode = 0
-albedo_color = Color(0.88, 0.6, 1, 1)
-
-[sub_resource type="SphereMesh" id="Glow"]
-material = SubResource("PixieLight")
-radius = 0.2
-height = 0.4
 
 [sub_resource type="LabelSettings" id="Readable"]
 font_size = 21
@@ -36,24 +34,36 @@ environment = SubResource("Sky")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
 rotation = Vector3(-0.95, -0.6, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 58.0
 
-[node name="Field" type="Node3D" parent="."]
+[node name="Field" parent="." instance=ExtResource("7")]
 script = ExtResource("3")
 
 [node name="Player" parent="." instance=ExtResource("2")]
 
-[node name="Pixie" type="MeshInstance3D" parent="."]
+[node name="Pixie" type="Node3D" parent="."]
 position = Vector3(0, 1.4, -6)
-mesh = SubResource("Glow")
+
+[node name="Evangeline" parent="Pixie" instance=ExtResource("6_pixie")]
+position = Vector3(0, -0.12, 0)
+
+[node name="WingLight" type="OmniLight3D" parent="Pixie"]
+position = Vector3(0, 0.08, 0.22)
+light_color = Color(0.84, 0.71, 1, 1)
+light_energy = 0.38
+omni_range = 0.8
 
 [node name="Trail" type="Node3D" parent="."]
 visible = false
 script = ExtResource("4")
 
-[node name="Gate" type="Marker3D" parent="."]
-position = Vector3(0, 0, -20)
+[node name="Atlas" type="Camera3D" parent="."]
+far = 3200.0
+script = ExtResource("9")
 
 [node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("8")
 
 [node name="Compass" type="Label" parent="HUD"]
 anchor_right = 1.0
@@ -87,3 +97,12 @@ label_settings = SubResource("Readable")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
+
+[node name="MainMenu" type="TextureRect" parent="."]
+process_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("11")
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("10")

@@ -1,0 +1,112 @@
+﻿<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rowan · The Realm</title>
+<style>
+body{margin:0;background:radial-gradient(ellipse at 54% 45%,#47605a,#142422 70%,#081817);color:#ffdaa0;font:16px Georgia,serif}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}
+header,footer{position:fixed;left:4vw;pointer-events:none}header{top:6vh}footer{bottom:5vh}
+small{letter-spacing:.2em;color:#edbd78;font-size:11px}h1{font:normal 52px Georgia;margin:6px 0}p{color:#ebdfc7;margin:6px 0}
+button{pointer-events:auto;cursor:pointer;background:#142422dd;border:1px solid #ac9058;border-radius:4px;color:inherit;font:inherit;padding:8px 16px}
+@media(max-aspect-ratio:1/1){header{top:2vh}h1{font-size:26px}p{display:none}footer{bottom:1vh}}
+</style>
+<canvas></canvas><header><small>THE REALM</small><h1>Rowan</h1><p>Feyrin · Autumn Territory</p></header>
+<footer><p>Drag to turn · Scroll to zoom</p><button id="play">Pause</button> <button id="portrait">Portrait</button> <button id="reset">Full view</button></footer>
+<script>
+const canvas=document.querySelector('canvas'),gl=canvas.getContext('webgl2',{antialias:true});
+if(!gl){document.querySelector('footer').textContent='Enable WebGL 2 to view the model.';throw Error('WebGL unavailable')}
+const file=Uint8Array.from(atob('ROWAN_MODEL'),c=>c.charCodeAt(0)),len=new DataView(file.buffer).getUint32(12,true);
+const g=JSON.parse(new TextDecoder().decode(file.subarray(20,20+len))),start=28+len;
+function data(i){
+ const a=g.accessors[i],b=g.bufferViews[a.bufferView],array=({5121:Uint8Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array})[a.componentType];
+ return new array(file.buffer,start+(b.byteOffset||0)+(a.byteOffset||0),a.count*({SCALAR:1,VEC3:3,VEC4:4,MAT4:16})[a.type]);
+}
+const program=gl.createProgram();
+function shader(type,code){
+ const s=gl.createShader(type);gl.shaderSource(s,'#version 300 es\n'+code);gl.compileShader(s);
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+ gl.attachShader(program,s);
+}
+shader(gl.VERTEX_SHADER,`
+layout(location=0) in vec3 vertex;
+layout(location=1) in vec3 normal;
+layout(location=2) in vec4 joint;
+layout(location=3) in vec4 weight;
+uniform mat4 bones[20];uniform vec4 view;out vec3 n;
+void main(){
+ ivec4 j=ivec4(joint);
+ mat4 m=bones[j.x]*weight.x+bones[j.y]*weight.y+bones[j.z]*weight.z+bones[j.w]*weight.w;
+ float c=cos(view.x),s=sin(view.x);
+ mat3 r=mat3(c,0,-s,0,1,0,s,0,c);
+ vec3 p=r*(m*vec4(vertex,1)).xyz;
+ n=r*mat3(m)*normal;
+ gl_Position=vec4((p.x-view.w)*view.y,(p.y-(1.91-.96/view.z))*view.z,-p.z*.65,1.);
+}`);
+shader(gl.FRAGMENT_SHADER,`
+precision highp float;in vec3 n;out vec4 color;uniform vec4 paint;
+void main(){
+ vec3 N=normalize(n);if(N.z<0.)N=-N;
+ vec3 key=normalize(vec3(-.55,.8,.7));
+ float d=max(0.,dot(N,key)),rim=pow(max(0.,dot(N,normalize(vec3(.7,.54,-.48)))),2.);
+ vec3 c=paint.rgb*(vec3(.52,.55,.59)+vec3(.81,.72,.6)*d)+vec3(1.,.48,.1)*rim*.48;
+ c+=pow(max(0.,dot(N,normalize(key+vec3(0.,0.,1.)))),28.)*(.045+.44*paint.w);
+ color=vec4(pow(c,vec3(.4545)),1.);
+}`);
+gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
+const uniform=k=>gl.getUniformLocation(program,k),bones=uniform('bones[0]'),view=uniform('view'),paint=uniform('paint');
+function upload(target,i){
+ gl.bindBuffer(target,gl.createBuffer());gl.bufferData(target,data(i),gl.STATIC_DRAW);
+}
+const parts=g.meshes[0].primitives.map(p=>{
+ const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+ ['POSITION','NORMAL','JOINTS_0','WEIGHTS_0'].forEach((name,k)=>{
+  const i=p.attributes[name];upload(gl.ARRAY_BUFFER,i);gl.enableVertexAttribArray(k);
+  gl.vertexAttribPointer(k,k<2?3:4,g.accessors[i].componentType,false,0,0);
+ });
+ upload(gl.ELEMENT_ARRAY_BUFFER,p.indices);
+ const mat=g.materials[p.material].pbrMetallicRoughness;
+ return {vao,indices:g.accessors[p.indices],color:[...mat.baseColorFactor.slice(0,3),mat.metallicFactor??1]};
+});
+const skin=g.skins[0],bind=data(skin.inverseBindMatrices),ani=g.animations[0],palette=new Float32Array(320);
+const tracks=ani.channels.map(c=>{
+ const s=ani.samplers[c.sampler];
+ return {node:g.nodes[c.target.node],path:c.target.path,time:data(s.input),value:data(s.output)};
+});
+function matrix({rotation:[x,y,z,w]=[0,0,0,1],translation:t=[0,0,0],scale:s=[1,1,1]}){
+ return new DOMMatrix([1-2*y*y-2*z*z,2*(x*y+z*w),2*(x*z-y*w),0,
+ 2*(x*y-z*w),1-2*x*x-2*z*z,2*(y*z+x*w),0,
+ 2*(x*z+y*w),2*(y*z-x*w),1-2*x*x-2*y*y,0,...t,1]).scaleSelf(...s);
+}
+function walk(i,parent){
+ const node=g.nodes[i];node.world=parent.multiply(matrix(node));
+ for(const child of node.children||[])walk(child,node.world);
+}
+let yaw=.12,zoom=1,playing=true,t=0,last=performance.now();
+function draw(now){
+ if(playing)t=(t+Math.min((now-last)/1000,.1))%6;last=now;
+ const ratio=Math.min(2,devicePixelRatio),w=Math.round(innerWidth*ratio),h=Math.round(innerHeight*ratio);
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
+ for(const {node,path,time,value} of tracks){
+  let i=0;while(i+1<time.length&&time[i+1]<=t)i++;
+  const j=Math.min(i+1,time.length-1),f=i===j?0:(t-time[i])/(time[j]-time[i]),n=path==='rotation'?4:3;
+  let a=Array.from({length:n},(_,k)=>value[i*n+k]*(1-f)+value[j*n+k]*f);
+  if(n===4){let size=Math.hypot(...a);a=a.map(x=>x/size)}
+  node[path]=a;
+ }
+ for(const i of g.scenes[0].nodes)walk(i,new DOMMatrix());
+ skin.joints.forEach((j,k)=>palette.set(g.nodes[j].world.multiply(new DOMMatrix(bind.slice(k*16,k*16+16))).toFloat32Array(),k*16));
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniformMatrix4fv(bones,false,palette);
+ const scale=zoom*(w<h?.79:.99);
+ gl.uniform4f(view,yaw,scale*h/w,scale,.08/zoom);
+ for(const p of parts){gl.bindVertexArray(p.vao);gl.uniform4fv(paint,p.color);gl.drawElements(gl.TRIANGLES,p.indices.count,p.indices.componentType,0)}
+ requestAnimationFrame(draw);
+}
+canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId);
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))yaw+=e.movementX*.012};
+canvas.onwheel=e=>{e.preventDefault();zoom=Math.min(3.6,Math.max(1,zoom*Math.exp(-e.deltaY*.001)))};
+document.querySelector('#play').onclick=e=>{playing=!playing;e.target.textContent=playing?'Pause':'Play'};
+document.querySelector('#portrait').onclick=()=>{zoom=3.3;yaw=0};
+document.querySelector('#reset').onclick=()=>{zoom=1;yaw=.12};
+requestAnimationFrame(draw);
+</script>

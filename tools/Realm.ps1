@@ -35,6 +35,9 @@ if ($Action -eq 'Play') { & $Godot --path $game; return }
 Invoke-RealmEngine -Arguments @('--headless','--import')
 Invoke-RealmEngine -Arguments @('--headless','--script','res://tests/state_test.gd')
 Invoke-RealmEngine -Arguments @('--headless','--script','res://tests/content_test.gd')
+Invoke-RealmEngine -Arguments @('--headless','--script','res://tests/map_test.gd')
+Invoke-RealmEngine -Arguments @('--headless','--script','res://tests/chapter_test.gd')
+Invoke-RealmEngine -Arguments @('--headless','--script','res://tests/route_test.gd')
 Invoke-RealmEngine -Arguments @('--headless','--quit-after','6')
 if ($Action -eq 'Build') {
     $output = Join-Path $root 'builds\Windows'

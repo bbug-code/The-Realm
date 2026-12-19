@@ -1,8 +1,14 @@
 # The Realm
 
-A Windows-first, single-player fantasy RPG scaffold. The test field is a small development scene. The eight towns, player art and gameplay systems are planned content.
+[Open the interactive world map](documentation/Realm-Map.html) ? [Original layout](source-art/maps/Layout-reference.jpg)
+
+A Windows-first single-player fantasy RPG. Chapter One is playable in Aurenfall. See the [controls and chapter guide](documentation/Godot-Chapter-One.md) and [story outline](documentation/History-and-Story.md).
 
 ## Start here
+
+[Current game design](documentation/Design.md) | [Territory climates](documentation/locations/Climates.md) | [Current in-game map](game/interface/map/realm.png)
+
+The current map shows four castles around the Dreadful Forest. The old map study below and the prototype settlement data predate this layout.
 
 - [Open the local parchment map study](documentation/Preview.html) in a browser. Press M to switch maps, click the map to uncover a route and use Wait to change time. The study uses the original art and runs independently of Godot.
 - [Design](documentation/Design.md) · [Technical plan](documentation/Technical-Plan.md) · [Manual tests](tests/README.md) · [Asset records](documentation/licenses/Assets.md)
@@ -12,19 +18,17 @@ A Windows-first, single-player fantasy RPG scaffold. The test field is a small d
 
 Use [Godot 4.8 Standard x86-64](https://godotengine.org/download/archive/4.8-stable/) with matching export templates for Windows builds. Import **game/project.godot** and press F5 in the editor. After the initial tool and template downloads the workflow is local. The Compatibility renderer starts in a 960 x 540 window with a 1280 x 720 design size. No Steam or .NET dependency.
 
-The starter route uses placeholders on an empty lane. The purple sphere represents Evangeline. Walk north, approach her and press E to rescue her. Use E again to advance each line and acknowledge the last one. The pledge unlocks guidance and tracks a test destination at the north gate. Toggle G and follow the purple dots. There is no recorded dialogue or finished animation yet.
+Select **Start New Game** for Chapter One. E advances text, Space skips the dream, and WASD and the mouse move and look. Press M for the illustrated [Realm map](documentation/Realm-Map.html) and Tab to switch to the [3D Aurenfall study](documentation/3d%20map%20creation.html) in Godot. The original web studies remain available for comparison.
 
 | Action | Default |
 |---|---|
-| Move and turn | WASD, arrows or right mouse drag. Left and right sticks on a controller |
-| Camera | V or right stick click |
-| Rescue and advance | E or gamepad A |
-| Guidance | G or D-pad up |
-| Survey grid | M or gamepad Back |
-| Advance six hours | T |
-| Save and load | F5 and F9 in game |
+| Sprint / interact / camera | Shift / E / V |
+| Inventory / journal / guidance | I / J / G |
+| Map / 3D view | M / Tab |
+| Pause / wait six hours | P / T |
+| Save / load | F5 / F9 in game |
 
-The small survey grid tests persistent exploration. The illustrated map remains a separate study. Saves use Godot's user data directory under %APPDATA%/TheRealm. Editor/debug saves use dev_saves and release saves use saves. Settings remain separate.
+Chapter saves are under %APPDATA%/TheRealm/chapter_dev in the editor and %APPDATA%/TheRealm/chapter in a release export.
 
 ## Commands
 
